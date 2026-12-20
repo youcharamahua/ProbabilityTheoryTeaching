@@ -1,18 +1,111 @@
-# 概率手记 · 概率论与数理统计
+<p align="center">
+  <a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/"><img src="assets/mark.svg" width="64" alt="概率手记"></a>
+</p>
 
-一套配合浙江大学盛骤、谢式千、潘承毅编《概率论与数理统计》第五版使用的中文交互教程。可以按教材顺序学，也可以从一道不会的题出发，找回需要的概念，动手验证，再回到题目。
+<h1 align="center">概率手记</h1>
 
-**15 章 · 73 个互动实验 · 375 道习题 · 687 条分节术语释义 · 66 张公式卡**
+<p align="center">配合浙江大学盛骤、谢式千、潘承毅编《概率论与数理统计》第五版使用的交互式中文教程</p>
 
-[下载完整项目 ZIP](https://github.com/youcharamahua/ProbabilityTheoryTeaching/archive/refs/heads/main.zip) · [查看章节与题量](#章节与题量) · [反馈问题](https://github.com/youcharamahua/ProbabilityTheoryTeaching/issues)
+<p align="center">
+  <strong><a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/">在线学习 ↗</a></strong>　·　
+  <a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/#labs">互动实验</a>　·　
+  <a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work">课后题库</a>　·　
+  <a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/#formula">公式速查</a>　·　
+  <a href="https://github.com/youcharamahua/ProbabilityTheoryTeaching/archive/refs/heads/main.zip">离线下载</a>
+</p>
 
-![概率手记首页，包含可切换相关系数的二维正态曲面和章节导航](docs/home.png)
+[![打开概率手记，进入章节导览](docs/home.png)](https://youcharamahua.github.io/ProbabilityTheoryTeaching/)
 
-## 打开即学
+<p align="center"><strong>15 章讲义　 ·　 73 个互动实验　 ·　 375 道分步题解　 ·　 687 条术语释义　 ·　 66 张公式卡</strong></p>
 
-1. 下载 ZIP 并解压，保留目录结构。
+## 今天想学什么？
+
+| 学习目标 | 从这里开始 | 试着回答 |
+| :--- | :--- | :--- |
+| 建立直觉 | [生日相遇实验](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#lab/1.4) | 班里有多少人时，两人生日相同的概率会超过一半？ |
+| 理解公式 | [条件概率讲义](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/1.5) | 已知拿到了次品，怎样反推它来自哪家工厂？ |
+| 练习解题 | [桥式电路分步题解](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#task/16-8) | 已知电路导通，中间开关闭合的概率是多少？ |
+| 考前复习 | [术语记忆卡](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#terms) · [选做习题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/16) | 遮住定义后，还记得每个公式的适用条件吗？ |
+
+> **快速找题**　进入网站后按 **Ctrl + K** 或 **⌘ + K**，输入 `3-18` 直达第三章第 18 题。输入 `16-8` 则打开书末选做第 8 题。
+
+[按章节查题](#章节与题量)　·　[离线使用](#离线使用)　·　[教材核对记录](docs/verification.md)　·　[反馈问题](https://github.com/youcharamahua/ProbabilityTheoryTeaching/issues)
+
+## 十分钟看懂贝叶斯公式
+
+假如两家工厂供货，乙厂次品率更高。随机拿到一个次品，它更可能来自乙厂吗？
+
+1. **先猜。** 打开第 1 章第 5 节「条件概率」，想想供货量会不会影响判断。
+2. **再试。** 在「拿到次品，倒推供货厂」实验里改变两家的供货份额，观察每千件中的次品从哪来。试着让次品率较低的工厂贡献更多次品。
+3. **写出分母。** 设两厂为 $A,B$，次品事件为 $D$。分母要把所有可能的次品来源加起来。当 $P(D)>0$ 时，有
+
+$$
+P(B\mid D)=\frac{P(B)P(D\mid B)}{P(A)P(D\mid A)+P(B)P(D\mid B)}.
+$$
+
+4. **换一个情境。** 搜索 `16-8`，试着把桥式电路按开关状态拆开。先只看「从哪里入手」，自己做完再展开答案。
+
+[![贝叶斯实验，拖动供货份额和次品率，观察后验概率](docs/lab.png)](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#lab/1.5)
+
+图中甲厂供货 800 件，次品率只有 2%，却贡献了 16 件次品。乙厂供货 200 件，次品率为 5%，只贡献了 10 件。所以在这 26 件次品中，来自乙厂的占 **38.46%**。[拖动滑块，试着让乙厂的占比超过一半 →](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#lab/1.5)
+
+## 怎样使用题库
+
+- 在「课后习题」选章节，再选未掌握、已掌握或稍后再练。点「抽一题」会从当前筛选结果里随机选择。想从基础题开始，可选「精选 63 题」。
+- 每道题都有题意重述、教材页码、解题思路、所用知识、分步计算、答案和核对说明。点击知识标签找相似题，点击文末的小节链接回到讲义。
+- 「给我提示」逐次展开解法，「查看完整解答」一次展开。章节自测另有即时反馈，可尝试错误选项并查看解释。
+- 收藏容易混淆的题，或用 Markdown 写下自己的解法。笔记支持 `$P(A\mid B)$` 等行内公式和 `$$...$$` 独立公式，编辑时可即时预览。
+
+| [挑选练习](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work) | [打开第一步提示](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#task/16-8) |
+| :---: | :---: |
+| [![按章节和掌握状态筛题](docs/work.png)](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work) | [![重绘电路和解题提示](docs/exercise.png)](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#task/16-8) |
+
+## 章节与题量
+
+每个大题按书中的编号计一次，各小问在同一题内讲解。原先的 63 道精选题已包含在下表中。页码使用教材正文印刷页码。
+
+| 章节 | 点击主题读讲义 | 习题页 | 点击题数练习 |
+| --- | --- | ---: | ---: |
+| 1 | [概率论的基本概念](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/1.1) | 25–29 | [40 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/1) |
+| 2 | [随机变量及其分布](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/2.1) | 55–60 | [39 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/2) |
+| 3 | [多维随机变量及其分布](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/3.1) | 86–90 | [36 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/3) |
+| 4 | [随机变量的数字特征](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/4.1) | 115–120 | [38 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/4) |
+| 5 | [大数定律及中心极限定理](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/5.1) | 128–130 | [14 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/5) |
+| 6 | [样本及抽样分布](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/6.1) | 149–150 | [11 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/6) |
+| 7 | [参数估计](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/7.1) | 176–180 | [27 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/7) |
+| 8 | [假设检验](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/8.1) | 215–220 | [29 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/8) |
+| 9 | [方差分析及回归分析](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/9.1) | 261–266 | [16 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/9) |
+| 10 | [bootstrap 方法（自助法）](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/10.1) | 280–282 | [8 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/10) |
+| 11 | [在数理统计中应用 R 软件](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/11.1) | 307 | [3 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/11) |
+| 12 | [随机过程](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/12.1) | 321–322 | [11 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/12) |
+| 13 | [马尔可夫链](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/13.1) | 335–336 | [11 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/13) |
+| 14 | [平稳随机过程](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/14.1) | 354–356 | [17 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/14) |
+| 15 | [时间序列分析](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/15.1) | 374 | [7 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/15) |
+| 选做 | [全书综合练习](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#learn/16.1) | 375–386 | [68 题](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work/16) |
+| **合计** | **章末 307 题，选做 68 题** | | **375** |
+
+讲义含 65 个正文小节、3 个章内附录和 5 个补充单元。补充单元提供选做题导读、随机数生成、蒙特卡罗方法、常用分布和查表指南。学习进度按正文小节与章内附录共 68 节计算，习题单独记录。
+
+## 实验与复习
+
+移动标准差滑块时，先别动分界点，看看阴影面积怎么变。再把标准差和分界点同时扩大一倍，观察标准化之后的概率。类似的实验还包括生日相遇、二项投篮、重抽样、马尔可夫链和时间序列。
+
+[![深色模式下调整正态分布的标准差与分界点](docs/distribution.png)](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#lab/2.4)
+
+「公式与术语」可按章节检索。切换至记忆卡片，先复述定义再翻面。手机上遇到长公式，可以横向滚动或点开放大。
+
+<details>
+<summary>查看手机上的分步解答与分布函数图</summary>
+
+<p align="center"><img src="docs/mobile.png" width="300" alt="手机深色模式下的混合分布题解、分布函数图和结果核对"></p>
+
+</details>
+
+## 离线使用
+
+1. [下载 ZIP](https://github.com/youcharamahua/ProbabilityTheoryTeaching/archive/refs/heads/main.zip) 并解压，保留目录结构。
 2. 用现代浏览器打开根目录的 `index.html`，建议使用 Chrome 或 Edge。
-3. 点「开始学习」，或按 **Ctrl + K** 搜索概念、公式和题号。例如输入 `3-18` 可以进入第三章第 18 题，`16-8` 可以进入选做第 8 题。
+3. 打开后点击「开始学习」，后续学习可以从上次阅读的小节继续。
 
 网页使用原生 HTML、CSS 和 JavaScript。Markdown、KaTeX、图标、字体都随项目提供，断网也能学习。无需注册、安装依赖或启动后端。
 
@@ -28,69 +121,6 @@ cd ProbabilityTheoryTeaching
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
-
-## 一次十分钟的学习示例
-
-假如两家工厂供货，乙厂次品率更高。随机拿到一个次品，它更可能来自乙厂吗？
-
-1. **先猜。** 打开第 1 章第 5 节「条件概率」，想想供货量会不会影响判断。
-2. **再试。** 在「拿到次品，倒推供货厂」实验里改变两家的供货份额，观察每千件中的次品从哪来。试着让次品率较低的工厂贡献更多次品。
-3. **写出分母。** 设两厂为 $A,B$，次品事件为 $D$。分母要把所有可能的次品来源加起来。当 $P(D)>0$ 时，有
-
-$$
-P(B\mid D)=\frac{P(B)P(D\mid B)}{P(A)P(D\mid A)+P(B)P(D\mid B)}.
-$$
-
-4. **换一个情境。** 搜索 `16-8`，试着把桥式电路按开关状态拆开。先只看「从哪里入手」，自己做完再展开答案。
-
-![贝叶斯实验，拖动供货份额和次品率，观察后验概率](docs/lab.png)
-
-## 怎样使用题库
-
-- 在「课后习题」选章节，再选未掌握、已掌握或稍后再练。点「抽一题」会从当前筛选结果里随机选择。想从基础题开始，可选「精选 63 题」。
-- 每道题都有题意重述、教材页码、解题思路、所用知识、分步计算、答案和核对说明。点击知识标签找相似题，点击文末的小节链接回到讲义。
-- 「给我提示」逐次展开解法，「查看完整解答」一次展开。章节自测另有即时反馈，可尝试错误选项并查看解释。
-- 收藏容易混淆的题，或用 Markdown 写下自己的解法。笔记支持 `$P(A\mid B)$` 等行内公式和 `$$...$$` 独立公式，编辑时可即时预览。
-
-![题库中的选做习题和按章节、状态筛选的入口](docs/work.png)
-
-![桥式电路题的题意、重绘电路和第一步提示](docs/exercise.png)
-
-## 章节与题量
-
-每个大题按书中的编号计一次，各小问在同一题内讲解。原先的 63 道精选题已包含在下表中。页码使用教材正文印刷页码。
-
-| 章节 | 主题 | 习题页 | 题数 |
-| --- | --- | ---: | ---: |
-| 1 | 概率论的基本概念 | 25–29 | 40 |
-| 2 | 随机变量及其分布 | 55–60 | 39 |
-| 3 | 多维随机变量及其分布 | 86–90 | 36 |
-| 4 | 随机变量的数字特征 | 115–120 | 38 |
-| 5 | 大数定律及中心极限定理 | 128–130 | 14 |
-| 6 | 样本及抽样分布 | 149–150 | 11 |
-| 7 | 参数估计 | 176–180 | 27 |
-| 8 | 假设检验 | 215–220 | 29 |
-| 9 | 方差分析及回归分析 | 261–266 | 16 |
-| 10 | bootstrap 方法（自助法） | 280–282 | 8 |
-| 11 | 在数理统计中应用 R 软件 | 307 | 3 |
-| 12 | 随机过程 | 321–322 | 11 |
-| 13 | 马尔可夫链 | 335–336 | 11 |
-| 14 | 平稳随机过程 | 354–356 | 17 |
-| 15 | 时间序列分析 | 374 | 7 |
-| 选做 | 全书综合练习 | 375–386 | 68 |
-| **合计** | **章末 307 题，选做 68 题** | | **375** |
-
-讲义含 65 个正文小节、3 个章内附录和 5 个补充单元。补充单元提供选做题导读、随机数生成、蒙特卡罗方法、常用分布和查表指南。学习进度按正文小节与章内附录共 68 节计算，习题单独记录。
-
-## 实验与复习
-
-移动标准差滑块时，先别动分界点，看看阴影面积怎么变。再把标准差和分界点同时扩大一倍，观察标准化之后的概率。类似的实验还包括生日相遇、二项投篮、重抽样、马尔可夫链和时间序列。
-
-![深色模式下调整正态分布的标准差与分界点](docs/distribution.png)
-
-「公式与术语」可按章节检索。切换至记忆卡片，先复述定义再翻面。手机上遇到长公式，可以横向滚动或点开放大。
-
-<p align="center"><img src="docs/mobile.png" width="300" alt="手机深色模式下的混合分布题解、分布函数图和结果核对"></p>
 
 ## 教材对照与使用边界
 
@@ -134,3 +164,7 @@ python tests/check_ui.py
 发现问题时，请在 [Issues](https://github.com/youcharamahua/ProbabilityTheoryTeaching/issues) 写明章号、题号或页面路径、出现问题的步骤和复算依据。界面问题请附浏览器版本及屏幕宽度。请勿上传整本教材或含个人信息的截图。
 
 项目原创程序代码采用 [MIT 许可](LICENSE)。教材及相关第三方资料的权利归原权利人所有。离线组件分别遵循 [KaTeX](vendor/LICENSE-katex.txt)、[markdown-it](vendor/LICENSE-markdown-it.txt) 和 [Lucide](vendor/LICENSE-icons.txt) 的许可。项目与教材编者及出版社无隶属关系。
+
+---
+
+<p align="center"><a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/"><strong>打开概率手记，开始学习 ↗</strong></a></p>
