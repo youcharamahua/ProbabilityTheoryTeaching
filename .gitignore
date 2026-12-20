@@ -1,0 +1,14 @@
+*.pdf
+*.zip
+*.bundle
+*.log
+__pycache__/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env*
+/problems/
+/assets/pages/
+/build-local/
+node_modules/

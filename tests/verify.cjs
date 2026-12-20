@@ -1,0 +1,94 @@
+// Run with local Node.js. No network, npm or build step required.
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('node:assert/strict')
+process.chdir(path.join(__dirname,'..'))
+const katex=require('../vendor/katex.min.js')
+const ctx={CH:{},HW:{},LAB:{}}, {CH,HW,LAB}=ctx
+const chapters=[
+ [1,2,5,9,15,21],[30,32,38,42,50],[61,65,69,74,77],[91,101,108,112],[121,123],
+ [131,133,139],[151,158,160,163,166,170,171],[181,186,191,195,197,202,210],
+ [221,231,241,255,261],[267,273,277],[283,285,286,288,293,296,305],[308,309,315],
+ [323,327,330],[337,339,345,347],[357,358,364,374],[375,387,390,394,397]]
+const js=fs.readdirSync('data').filter(x=>x.endsWith('.js'))
+for(let f of js)vm.runInNewContext(fs.readFileSync('data/'+f,'utf8'),ctx,{filename:f})
+const index=fs.readFileSync('index.html','utf8')
+const sizes=JSON.parse(fs.readFileSync('tests/coverage.json','utf8'))
+assert.equal(sizes.length,16)
+assert.equal(sizes.reduce((a,b)=>a+b),375)
+assert.equal(Object.keys(HW).length,16)
+const spans=[[25,29],[55,60],[86,90],[115,120],[128,130],[149,150],[176,180],[215,220],[261,266],[280,282],[307,307],[321,322],[335,336],[354,356],[374,374],[375,386]]
+const exercises=sizes.map((n,i)=>Array.from({length:n},(_,k)=>k+1))
+const fail=[],math=new Set()
+let eqs=0,words=0,checks=0
+function check(s,who){
+ if(Array.isArray(s))return s.forEach(x=>check(x,who))
+ if(s&&typeof s==='object')return Object.entries(s).forEach(([k,v])=>{check(k,who);check(v,who)})
+ if(typeof s!=='string')return
+ let raw=s.replace(/(\${1,2})([^$]+?)\1/g,(_,t,eq)=>{
+  eqs++;math.add(eq)
+  try{katex.renderToString(eq.trim(),{throwOnError:true,displayMode:t==='$$',strict:'ignore'})}
+  catch(err){fail.push([who,eq,err.message])}
+  return ''
+ })
+ if(raw.includes('$')||/[\x00-\x08\x0b-\x1f]/.test(raw))fail.push([who,raw,'check literal characters'])
+}
+const ids=[]
+chapters.forEach((pages,n)=>{
+ const c=n+1,x=CH[c]
+ assert.deepEqual(Array.from(x,l=>l.page),pages)
+ x.forEach((l,i)=>{
+  const id=c+'.'+(i+1)
+  ids.push(id);words+=Object.keys(l.terms).length
+  assert(l.lead&&l.parts.length>=2&&l.parts.every(p=>p.length===2&&p.every(Boolean))&&l.example&&l.tip&&l.title&&l.quiz.length===4&&l.quiz[1][l.quiz[2]]&&l.quiz[3]&&Object.keys(l.terms).length,id)
+  check(l,id)
+ })
+})
+exercises.forEach((set,i)=>{
+ const c=i+1,hw=HW[c]
+ assert(index.includes('data/hw'+c+'.js'))
+ assert.deepEqual(Array.from(hw,t=>t.n),set)
+ for(const q of hw){
+  let id=c+'-'+q.n
+  assert(q.question && q.page>=spans[i][0]&&q.page<=spans[i][1],id)
+  assert(q.n===1||q.page>=hw[q.n-2].page,id)
+  assert(q.refs.length&&q.refs.every(x=>ids.includes(x))&&q.tags.length&&q.title&&q.law&&q.idea&&q.steps.length>=2&&q.steps.every(Boolean)&&q.answer&&q.check,id)
+  check(q,id)
+ }
+})
+const base=eqs
+const formulas=vm.runInNewContext(fs.readFileSync('assets/formulas.js','utf8')+'\nFORMULAS')
+for(const [id,name,eq,use] of formulas){
+ assert(ids.includes(id)&&name&&eq&&use,id)
+ check('$$'+eq+'$$','formula '+id+' '+name)
+}
+console.log('Reference cards',formulas.length)
+for(let [id,x] of Object.entries(LAB)){
+ assert(ids.includes(id)&&x.title&&x.intro&&x.controls&&x.draw,id)
+ check(x,id)
+ const vals=x.controls.map(c=>[c[4],c[1],c[2]])
+ const choices=vals.reduce((a,vs)=>a.flatMap(t=>vs.map(v=>[...t,v])),[[]])
+ for(const [i,params] of choices.entries()){
+  const [svg,txt]=x.draw(...params,i+1)
+  if(!svg||!txt||/NaN|Infinity|undefined/.test(svg+txt))fail.push([id,params,'invalid lab'])
+  check(txt,id)
+  checks++
+ }
+}
+console.log({lessons:ids.length,terms:words,exercises:exercises.flat().length,equations:base,labs:Object.keys(LAB).length,settings:checks,allEquations:eqs,uniqueEquations:math.size})
+if(fail.length){console.error(fail.slice(0,20));process.exitCode=1}
+const missing=ids.filter(id=>!LAB[id])
+if(missing.length){console.error('Missing labs',missing);process.exitCode=1}
+const pages=['index.html']
+const taskIds=exercises.flatMap((qs,i)=>qs.map(n=>(i+1)+'-'+n))
+let links=0
+for(const page of pages){
+ const html=fs.readFileSync(page,'utf8')
+ for(const link of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+   const [file,hash]=link[1].split('#')
+   if(file)assert(fs.existsSync(file),file)
+   if(hash?.startsWith('learn/'))assert(ids.includes(hash.slice(6)),hash)
+   if(hash?.startsWith('task/'))assert(taskIds.includes(hash.slice(5)),hash)
+   if(!file&&hash)assert(html.includes('id="'+hash+'"'),hash)
+   links++
+ }
+}
+console.log('Local resource and navigation references',links)
