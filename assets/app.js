@@ -155,13 +155,15 @@ function pager(arr,cur,task=false){
 function renderLearn(l){
  let related=tasks.filter(t=>t.refs.includes(l.id)),parts=l.parts,otherLab=labs.find(x=>x.ch===l.ch)
  let toc=parts.map(([h],i)=>['s'+i,h])
- if(LAB[l.id])toc.splice(1,0,['experiment','互动实验'])
+ const labAfter=l.models?2:0
+ if(LAB[l.id])toc.splice(labAfter+1,0,['experiment',l.models?'实验 · 投篮命中数':'互动实验'])
  toc.push(['example','算一算'],['gloss','本节术语'],['quiz','随堂自测'])
  if(related.length)toc.push(['attached','关联习题'])
  main.innerHTML=crumb([[null,chText(l.ch)+(l.ch===16?'':' · '+names[l.ch])],[null,l.title]])+`
  <div class="reading"><article><div class="chapter-meta"><span>${l.code}</span>${handy(l)}</div>
  <h1>${esc(l.title)}</h1><div class="lead">${md(l.lead)}</div>
- ${parts.map(([h,x],i)=>`<section class="lesson-block" id="s${i}"><h2>${md(h)}</h2>${prose(x)}</section>${i===0?labBlock(l.id):''}`).join('')}
+ ${l.models?Discrete.guide(l):''}
+ ${parts.map(([h,x],i)=>`<section class="lesson-block" id="s${i}"><h2>${md(h)}</h2>${prose(x)}${l.models&&i>0?Discrete.block(l.models[i-1],i):''}</section>${i===labAfter?labBlock(l.id):''}`).join('')}
  <section class="example" id="example"><div class="subhead">${icons('pencil-line')} 算一算</div>${prose(l.example)}</section>
  <section class="tip"><div class="subhead">${icons('lightbulb')} 容易忽略的地方</div>${prose(l.tip)}</section>
  <section id="gloss"><h2>本节术语</h2>${Object.entries(l.terms).map(([t,d])=>`<details><summary>${md(t)}${icons('plus',16)}</summary>${prose(d)}</details>`).join('')}</section>
@@ -171,6 +173,7 @@ function renderLearn(l){
  ${pager(lessons,l)}</article>
  <aside class="outline-nav"><b>本节导航</b>${toc.map(([id,h])=>`<button data-jump="${id}">${md(h)}</button>`).join('')}${button('note','square-pen','写学习笔记','outline',true)}</aside></div>`
  runLab()
+ if(l.models)$$("[data-dist]").forEach(Discrete.mount)
 }
 const starter=[[3, 4, 8, 9, 13, 14, 16, 17, 22, 23, 27, 30, 38, 39], [2, 4, 6, 7, 12, 16, 20, 24, 26, 35], [1, 2, 3, 6, 9, 10, 11, 14, 16, 17, 18, 21, 24, 26, 29, 34, 35, 36], [2, 3, 6, 7, 8, 9, 11, 19, 22, 23, 25, 32, 34, 36], [2, 3, 5, 6, 7, 11, 13]]
 function work(){
@@ -263,7 +266,7 @@ function saved(){
  (list.length?list.map(x=>`<section class="panel saved">${x.n?smallTask(x):shortLesson(x)}${state.notes[x.url]?prose(state.notes[x.url]):''}${state.stars.includes(x.url)?'<small>已收藏</small>':''}</section>`).join(''):empty('在讲义或习题里点收藏图标，或者写下你的第一篇笔记。','learn/1.1','阅读讲义'))
 }
 const searchItems=[
- ...lessons.map(l=>[l.url,l.code+' '+l.title,names[l.ch],l.lead+JSON.stringify(l.parts)+l.example,'book-open']),
+ ...lessons.map(l=>[l.url,l.code+' '+l.title,names[l.ch],l.lead+JSON.stringify(l.parts)+JSON.stringify(l.models||[])+l.example,'book-open']),
  ...tasks.map(t=>[t.url,number(t.ch)+' 第'+t.n+'题 · '+t.title,t.tags.join('、'),t.id+' '+t.ch+'.'+t.n+' '+t.law+t.idea+t.question,'notebook-pen']),
  ...FORMULAS.map(([id,name,eq,use],i)=>['#formula/'+i,name,'公式 · '+id+' '+byID(id).title,eq+use,'sigma']),
  ...terms.map((t,i)=>[t.l.url+'/t'+i,t.term,t.l.code+' '+t.l.title,t.def,'book-a']),

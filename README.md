@@ -16,7 +16,7 @@
 
 [![打开概率手记，进入章节导览](docs/home.png)](https://youcharamahua.github.io/ProbabilityTheoryTeaching/)
 
-<p align="center"><strong>15 章讲义　 ·　 73 个互动实验　 ·　 375 道分步题解　 ·　 687 条术语释义　 ·　 66 张公式卡</strong></p>
+<p align="center"><strong>15 章讲义　 ·　 73 个互动实验　 ·　 375 道分步题解　 ·　 689 条术语释义　 ·　 66 张公式卡</strong></p>
 
 ## 今天想学什么？
 

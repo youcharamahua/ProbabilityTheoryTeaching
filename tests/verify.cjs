@@ -76,6 +76,30 @@ for(let [id,x] of Object.entries(LAB)){
 console.log({lessons:ids.length,terms:words,exercises:exercises.flat().length,equations:base,labs:Object.keys(LAB).length,settings:checks,allEquations:eqs,uniqueEquations:math.size})
 if(fail.length){console.error(fail.slice(0,20));process.exitCode=1}
 const missing=ids.filter(id=>!LAB[id])
+const plots=vm.runInNewContext(fs.readFileSync('assets/discrete.js','utf8')+'\nDiscrete.plots')
+const models=CH[2][1].models
+assert.equal(models.length,7)
+let distChecks=0
+for(const m of models){
+ assert.equal(m.cases.length,2)
+ const spec=plots[m.key]
+ const grid=spec.controls.reduce((sets,[,a,b,h])=>sets.flatMap(s=>
+  Array.from({length:Math.round((b-a)/h)+1},(_,i)=>s.concat(+(a+i*h).toFixed(4)))),[[]])
+ for(const args of grid){
+  const [lo,hi,pmf,mean,variance,infinite]=spec.model(...args)
+  let sum=0,ex=0,v=0
+  for(let k=lo;k<=(infinite?800:hi);k++){
+   const p=pmf(k)
+   assert(p>=0&&p<=1)
+   sum+=p
+   ex+=k*p
+   v+=(k-mean)**2*p
+  }
+  assert(Math.abs(sum-1)<1e-10&&Math.abs(ex-mean)<1e-9&&Math.abs(v-variance)<1e-8,m.key+' '+args)
+  distChecks++
+ }
+}
+console.log('Section 2.2 probability and moment checks',distChecks)
 if(missing.length){console.error('Missing labs',missing);process.exitCode=1}
 const pages=['index.html']
 const taskIds=exercises.flatMap((qs,i)=>qs.map(n=>(i+1)+'-'+n))

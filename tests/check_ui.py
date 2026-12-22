@@ -125,6 +125,23 @@ with sync_playwright() as p:
          }
          for(let l of lessons){
            go(l.url)
+           if(l.id==='2.2'){
+             const charts=$$('[data-dist]')
+             if(charts.length!==7||$$('.dist-case details').length!==14) failures.push(['2.2','coverage'])
+             for(let chart of charts){
+               const initial=chart.querySelector('.dist-values').innerText
+               for(let input of chart.querySelectorAll('input')){
+                 for(let limit of ['min','max']){
+                   input.value=input[limit]
+                   input.dispatchEvent(new Event('input'))
+                   if(/NaN|Infinity|undefined/.test(chart.innerText)) failures.push([chart.dataset.dist,limit])
+                 }
+               }
+               chart.querySelector('[data-k]').click()
+               chart.querySelector('[data-reset-dist]').click()
+               if(initial!==chart.querySelector('.dist-values').innerText) failures.push([chart.dataset.dist,'reset'])
+             }
+           }
            $$('article details').forEach(t=>t.open=true)
            let buttons=$$('article [data-choice]')
            buttons[(l.quiz[2]+1)%buttons.length].click()
