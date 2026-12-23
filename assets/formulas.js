@@ -62,7 +62,7 @@ const FORMULAS=[
  [
   "2.2",
   "泊松分布",
-  "P(X=k)=e^{-\\lambda}\\lambda^k/k!",
+  "P(X=k)=\\frac{e^{-\\lambda}\\lambda^k}{k!}",
   "计数的均值为 λ。二项近似时需 n 大、p 小，取 λ=np。"
  ],
  [
@@ -86,7 +86,7 @@ const FORMULAS=[
  [
   "2.4",
   "指数寿命",
-  "P(X>t)=e^{-t/\\theta},\\quad t\\ge0",
+  "P(X>t)=e^{-\\frac{t}{\\theta}},\\quad t\\ge0",
   "θ 是平均寿命，率为它的倒数。"
  ],
  [
@@ -116,7 +116,7 @@ const FORMULAS=[
  [
   "3.3",
   "条件密度",
-  "f_{Y\\mid X}(y\\mid x)=f(x,y)/f_X(x)",
+  "f_{Y\\mid X}(y\\mid x)=\\frac{f(x,y)}{f_X(x)}",
   "固定 x，且边缘密度为正。归一化后，对 y 积分等于 1。"
  ],
  [
@@ -206,7 +206,7 @@ const FORMULAS=[
  [
   "6.3",
   "正态样本的抽样分布",
-  "\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1),\\qquad \\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t(n-1)",
+  "\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1),\\qquad \\frac{\\bar X-\\mu}{\\frac{S}{\\sqrt n}}\\sim t(n-1)",
   "独立正态样本。样本均值与样本方差独立。"
  ],
  [
@@ -236,19 +236,19 @@ const FORMULAS=[
  [
   "7.5",
   "未知方差的均值区间",
-  "\\bar X\\pm t_{\\alpha/2}(n-1)S/\\sqrt n",
+  "\\bar X\\pm \\frac{t_{\\frac{\\alpha}{2}}(n-1)S}{\\sqrt n}",
   "正态简单随机样本，双侧置信度为 1−α。分位点按上尾查表。"
  ],
  [
   "7.6",
   "比例区间的出发点",
-  "\\frac{|\\hat p-p|}{\\sqrt{p(1-p)/n}}<z_{\\alpha/2}",
+  "\\frac{|\\hat p-p|}{\\sqrt{\\frac{p(1-p)}{n}}}<z_{\\frac{\\alpha}{2}}",
   "大样本下的近似。保留分母中的未知 p，平方后解二次不等式。"
  ],
  [
   "7.7",
   "单侧均值下限",
-  "L=\\bar X-t_\\alpha(n-1)S/\\sqrt n",
+  "L=\\bar X-\\frac{t_\\alpha(n-1)S}{\\sqrt n}",
   "正态总体方差未知。单侧把全部尾概率留给一端。"
  ],
  [
@@ -260,19 +260,19 @@ const FORMULAS=[
  [
   "8.2",
   "配对 t 检验",
-  "T=\\frac{\\bar D-\\delta_0}{S_D/\\sqrt n}",
+  "T=\\frac{\\bar D-\\delta_0}{\\frac{S_D}{\\sqrt n}}",
   "独立的正态差值，零假设均值为 δ₀，自由度为配对数减一。"
  ],
  [
   "8.3",
   "两方差比较",
-  "F=S_1^2/S_2^2\\sim F(n_1-1,n_2-1)",
+  "F=\\frac{S_1^2}{S_2^2}\\sim F(n_1-1,n_2-1)",
   "两个独立正态样本，在总体方差相等的原假设下。"
  ],
  [
   "8.5",
   "单侧 Z 检验样本量",
-  "n\\ge[(z_\\alpha+z_\\beta)\\sigma/\\delta]^2",
+  "n\\ge[\\frac{(z_\\alpha+z_\\beta)\\sigma}{\\delta}]^2",
   "标准差已知，给出要发现的偏差 δ 和两类风险，向上取整。"
  ],
  [
@@ -290,7 +290,7 @@ const FORMULAS=[
  [
   "9.1",
   "单因素方差分析",
-  "F=\\frac{S_A/(s-1)}{S_E/(n-s)}",
+  "F=\\frac{\\frac{S_A}{s-1}}{\\frac{S_E}{n-s}}",
   "各观测独立、正态、组间同方差。检验 s 组均值是否全相等。"
  ],
  [

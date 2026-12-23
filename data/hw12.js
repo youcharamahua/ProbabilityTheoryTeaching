@@ -3,18 +3,18 @@ const r=String.raw;
 HW[12]=[
 {
 n:1,title:'掷一次硬币，选定整条轨道',page:321,refs:['12.1','12.2'],tags:['样本函数','有限维分布','示性函数'],
-question:r`一枚公平硬币只掷一次。若正面朝上，取整条轨道 $X(t)=\cos(\pi t)$。若反面朝上，则取 $X(t)=2t$，$t\in\mathbb R$。求 $t=1/2$ 和 $t=1$ 各自的一维分布函数，再求这两个时刻的联合分布函数。`,
+question:r`一枚公平硬币只掷一次。若正面朝上，取整条轨道 $X(t)=\cos(\pi t)$。若反面朝上，则取 $X(t)=2t$，$t\in\mathbb R$。求 $t=\frac{1}{2}$ 和 $t=1$ 各自的一维分布函数，再求这两个时刻的联合分布函数。`,
 idea:r`只用两行列出两次读数。两个时刻共用一次掷币结果，所以可能的读数对也只有两种。`,
 law:r`记 $\mathbf1\{A\}$ 为条件 $A$ 成立时取 1 的示性函数。联合分布函数 $F(u,v;s,t)=P(X(s)\le u,X(t)\le v)$，包括恰好落在边界上的点。`,
 steps:[
-r`正面时读数为 $(\cos(\pi/2),\cos\pi)=(0,-1)$，反面时为 $(1,2)$，每对的概率都是 $1/2$。`,
+r`正面时读数为 $(\cos(\frac{\pi}{2}),\cos\pi)=(0,-1)$，反面时为 $(1,2)$，每对的概率都是 $\frac{1}{2}$。`,
 r`第一个读数在 0、1 处各跳半个单位，第二个在 $-1,2$ 处各跳半个单位。因此
-$$F(x;1/2)=\tfrac12\mathbf1\{x\ge0\}+\tfrac12\mathbf1\{x\ge1\},$$
+$$F(x;\frac{1}{2})=\tfrac12\mathbf1\{x\ge0\}+\tfrac12\mathbf1\{x\ge1\},$$
 $$F(x;1)=\tfrac12\mathbf1\{x\ge-1\}+\tfrac12\mathbf1\{x\ge2\}.$$`,
-r`联合分布按矩形 $(-\infty,u]\times(-\infty,v]$ 包含几个点计数。例如 $u=0.5,v=1$ 时，只包含正面的读数对，概率为 $1/2$。`
+r`联合分布按矩形 $(-\infty,u]\times(-\infty,v]$ 包含几个点计数。例如 $u=0.5,v=1$ 时，只包含正面的读数对，概率为 $\frac{1}{2}$。`
 ],
-answer:r`两个一维分布函数分别在 $0,1$ 及 $-1,2$ 由 0 跳到 $1/2$ 再跳到 1。联合分布为
-$$F(u,v;1/2,1)=\tfrac12\mathbf1\{u\ge0,v\ge-1\}+\tfrac12\mathbf1\{u\ge1,v\ge2\}.$$`,
+answer:r`两个一维分布函数分别在 $0,1$ 及 $-1,2$ 由 0 跳到 $\frac{1}{2}$ 再跳到 1。联合分布为
+$$F(u,v;\frac{1}{2},1)=\tfrac12\mathbf1\{u\ge0,v\ge-1\}+\tfrac12\mathbf1\{u\ge1,v\ge2\}.$$`,
 check:r`与书后第 421 页的分段结果等价。令 $v\to+\infty$ 或 $u\to+\infty$ 可分别还原两个边缘分布。`
 },
 {
@@ -35,7 +35,7 @@ question:r`先从 $(0,a)$ 均匀抽取一个 $A$，其中 $a>0$。此后各时�
 idea:r`同一条曲线的两个读数相乘，指数中的时间可以直接相加。只需算一次对随机衰减率的平均。`,
 law:r`若 $A\sim U(0,a)$，则 $E[g(A)]=a^{-1}\int_0^a g(u)\,du$。自相关 $R_X(s,t)=E[X(s)X(t)]$。`,
 steps:[
-r`对固定 $t>0$，$\mu_X(t)=\frac1a\int_0^a e^{-ut}\,du=\frac1a[-e^{-ut}/t]_0^a=(1-e^{-at})/(at)$。`,
+r`对固定 $t>0$，$\mu_X(t)=\frac1a\int_0^a e^{-ut}\,du=\frac1a[-\frac{e^{-ut}}{t}]_0^a=\frac{1-e^{-at}}{at}$。`,
 r`因为 $X(s)X(t)=e^{-A(s+t)}$，所以 $R_X(s,t)=\mu_X(s+t)$。把上式中的 $t$ 整体换成 $s+t$。`
 ],
 answer:r`$\displaystyle \mu_X(t)=\frac{1-e^{-at}}{at}$，$\displaystyle R_X(s,t)=\frac{1-e^{-a(s+t)}}{a(s+t)}$，其中 $s,t>0$。`,
@@ -137,13 +137,13 @@ n:11,title:'给维纳过程加漂移，或改变时钟',page:322,refs:['12.3','1
 question:r`已知 $W(t)$ 是参数为 $\sigma^2$ 的维纳过程，$t\ge0$。分别求下列过程的协方差函数。
 1. $W(t)+At$，其中 $A$ 是常数。
 2. $W(t)+Xt$，其中 $X\sim N(0,1)$，且 $X$ 独立于整个维纳过程。
-3. $aW(t/a^2)$，其中 $a>0$ 是常数。`,
+3. $aW(\frac{t}{a^2})$，其中 $a>0$ 是常数。`,
 idea:r`确定斜率只改变平均轨道，随机斜率会让两次读数多共享一个随机来源。最后一问同时缩放了幅度与时间。`,
 law:r`$C_W(s,t)=\sigma^2\min(s,t)$。例如当 $s\le t$ 时，$W(t)=W(s)+[W(t)-W(s)]$，后一增量独立于 $W(s)$，所以协方差为 $D(W(s))=\sigma^2s$。`,
 steps:[
 r`第一问的均值是 $At$，中心化后只剩 $W(t)$。因此原协方差不变。`,
 r`第二问的交叉协方差由独立性变为零。随机直线部分贡献 $\operatorname{Cov}(sX,tX)=stD(X)=st$，需与原协方差相加。`,
-r`第三问将两处幅度各乘 $a$，协方差变为 $a^2\sigma^2\min(s/a^2,t/a^2)$。因为 $a^2>0$，最小值中的公共因子提出后抵消。`
+r`第三问将两处幅度各乘 $a$，协方差变为 $a^2\sigma^2\min(\frac{s}{a^2},\frac{t}{a^2})$。因为 $a^2>0$，最小值中的公共因子提出后抵消。`
 ],
 answer:r`对 $s,t\ge0$，三问依次为 $\sigma^2\min(s,t)$、$\sigma^2\min(s,t)+st$、$\sigma^2\min(s,t)$。`,
 check:r`与书后第 421 页一致。取 $s=t$ 得方差 $\sigma^2t,\sigma^2t+t^2,\sigma^2t$，恰与三种变换的方差直接计算一致。`

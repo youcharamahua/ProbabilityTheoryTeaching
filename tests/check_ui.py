@@ -118,6 +118,9 @@ with sync_playwright() as p:
         report=page.evaluate(r"""async()=>{
          const failures=[], checked={lessons:0,tasks:0,labs:0}, overflows=[]
          const check=name=>{
+           for(const el of main.querySelectorAll('annotation, svg text')){
+             if(/[\/÷／]/.test(el.textContent))failures.push([name,'inline division',el.textContent])
+           }
            let root=document.documentElement
            if(root.scrollWidth>innerWidth+1)failures.push([name,root.scrollWidth,'viewport overflow'])
            if(main.innerText.includes('∯')||main.querySelector('code.error'))failures.push([name,'markup'])

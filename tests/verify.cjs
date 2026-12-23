@@ -25,6 +25,7 @@ function check(s,who){
  if(typeof s!=='string')return
  let raw=s.replace(/(\${1,2})([^$]+?)\1/g,(_,t,eq)=>{
   eqs++;math.add(eq)
+  if(/[\/÷／]|\\div\b/.test(eq))fail.push([who,eq,'use a stacked fraction'])
   try{katex.renderToString(eq.trim(),{throwOnError:true,displayMode:t==='$$',strict:'ignore'})}
   catch(err){fail.push([who,eq,err.message])}
   return ''

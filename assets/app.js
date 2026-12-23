@@ -21,6 +21,40 @@ const button=(act,ic,title,style='',text=false)=>`<button type="button" title="$
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const parser=markdownit({html:false,breaks:true,linkify:false})
 const errors=[]
+// Keep fractions in the SVG coordinate system so they scale with chart zoom.
+function stackPlotFractions(root){
+ for(const label of root.querySelectorAll('svg text')){
+  const text=label.textContent
+  if(label.children.length||!text.includes('/'))continue
+  const matches=[...text.matchAll(/(\d+|a)\s*\/\s*(\d+|x|\(2y²\))/g)]
+  if(!matches.length)continue
+  label.setAttribute('aria-label',text.replace(/(\d+|a)\s*\/\s*(\d+|x|\(2y²\))/g,'$2 分之 $1'))
+  label.replaceChildren()
+  let pos=0
+  for(const m of matches){
+   const top=m[1],bottom=m[2].replace(/[()]/g,''),width=Math.max(top.length,bottom.length)+.5
+   label.append(text.slice(pos,m.index))
+   const span=(value,x,y,w)=>{
+    const node=document.createElementNS(label.namespaceURI,'tspan')
+    node.setAttribute('font-size','76%')
+    node.setAttribute('dx',x*.62+'em')
+    node.setAttribute('dy',y+'em')
+    if(w){
+     node.setAttribute('textLength',w*.62+'em')
+     node.setAttribute('lengthAdjust','spacingAndGlyphs')
+    }
+    node.textContent=value
+    label.append(node)
+   }
+   span(top,(width-top.length)/2,-.91,top.length)
+   span('─'.repeat(Math.ceil(width)),-(width+top.length)/2,.8,width)
+   span(bottom,-(width+bottom.length)/2,.83,bottom.length)
+   span('\u200b',(width-bottom.length)/2,-.72)
+   pos=m.index+m[0].length
+  }
+  label.append(text.slice(pos))
+ }
+}
 // Let KaTeX parse the arguments, including grouped and nested expressions.
 function typeset(expr,displayMode){
  const macros=state.comboC?{'\\binom':'{C_{#1}^{#2}}','\\tbinom':'{\\textstyle C_{#1}^{#2}}','\\dbinom':'{\\displaystyle C_{#1}^{#2}}'}:{}
@@ -157,6 +191,7 @@ function runLab(){
   const values=inputs.map((t,i)=>{t.previousElementSibling.querySelector('output').value=t.value;return Number(t.value)})
   let [svg,txt]=lab.draw(...values,seed)
   el.querySelector('.graph').innerHTML=`<svg viewBox="0 0 560 240" role="img" aria-label="${esc(lab.title)}" style="font-size:14px;fill:#244542">${svg}</svg>`
+  stackPlotFractions(el.querySelector('.graph'))
   el.querySelector('.lab-result').innerHTML=md(txt,true)
  }
  inputs.forEach(t=>t.oninput=update)
@@ -239,6 +274,7 @@ function renderTask(t){
  <div id="links"><h2>回到相关知识</h2><div class="tags">${t.refs.map(topicLink).join('')}</div></div>
  ${pager(tasks,t,true)}</article>
  <aside class="outline-nav"><b>${number(t.ch)} · 题号</b><div class="numbers">${HW[t.ch].map(x=>`<a href="#task/${t.ch}-${x.n}" class="${t.n===x.n?'now':state.done.includes(t.ch+'-'+x.n)?'done':''}">${x.n}</a>`).join('')}</div>${button('note','square-pen','写解题笔记','outline',true)}</aside></div>`
+ stackPlotFractions(main)
 }
 function reveal(all=false){
  const steps=$$('.step'),first=steps.findIndex(x=>x.hidden)

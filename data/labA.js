@@ -158,7 +158,7 @@
       svg+=ygrid(55,533,Y,[0,.2,.4,.6,.8])+axis(X,[-6,-4,-2,0,2,4,6],194);
       svg+=shade(-6,a,X,Y,f,G)+line(X(0),42,X(0),Y(0),L,1.2,'4 4')+path(curve(-6,6,X,Y,f,300));
       svg+=line(X(a),40,X(a),194,O,2)+dot(X(a),Y(f(a)),4.5,O,'white',1.5);
-      return [svg,'标准化后 $z=x/\\sigma='+fix(a/s,3)+'$。左侧累计概率约为 **'+pct(v,4)+'**，曲线在分界点的高度为 '+fix(f(a),4)+'。图仅显示 −6 至 6，概率计入两侧未画出的尾部。'];
+      return [svg,'标准化后 $z=\\frac{x}{\\sigma}='+fix(a/s,3)+'$。左侧累计概率约为 **'+pct(v,4)+'**，曲线在分界点的高度为 '+fix(f(a),4)+'。图仅显示 −6 至 6，概率计入两侧未画出的尾部。'];
     }
   };
   LAB['2.5']={
@@ -191,7 +191,7 @@
     controls:[['本轮已抽取的个数',1,6,1,6]],action:'重新抽取',
     draw(n,seed){
       const rand=gen(seed),a=[2,3,5,7,8,11],ix=nlist(n,()=>Math.floor(rand()*a.length)),sample=ix.map(i=>a[i]);
-      let svg=ttl('原始样本  ·  均值 6','已抽 '+n+' / 6');
+      let svg=ttl('原始样本  ·  均值 6','已抽 '+n+' 次，共 6 次');
       const x=i=>65+86*i;
       ix.forEach((idx,i)=>{svg+=`<path d="M${x(idx)} 79 C${x(idx)} 111,${x(i)} 117,${x(i)} 149" fill="none" stroke="${i===n-1?O:G}" opacity="${i===n-1?1:.48}" stroke-width="2"/>`});
       svg+=each(6,i=>{

@@ -35,7 +35,7 @@ parts:[
 教材给出的二阶矩过程均方可积条件是 $\int_a^b\int_a^b R_X(s,t)\,ds\,dt$ 存在。此时 $E[Y]=\int_a^b E[X(t)]\,dt$。`],
 ['用时间代替重复试验',r`记 $\langle X(t)\rangle=\lim_{T\to\infty}\frac1{2T}\int_{-T}^T X(t)\,dt$，时间相关函数则把被积式换成 $X(t)X(t+\tau)$。若前者以概率 1 等于 $\mu_X$，称均值具有各态历经性。若对每个固定 $\tau$ 后者以概率 1 等于 $R_X(\tau)$，称自相关函数具有各态历经性。两者都满足，教材称它为各态历经过程。$\tau=0$ 检查的是均方值。`],
 ['三角权重从哪里来？',r`在长度 $L$ 的窗口内，两点相距 $u$ 时，可选起点只剩 $L-u$。把时间平均的方差按时差整理为
-$$V_L=\frac2L\int_0^L(1-u/L)[R_X(u)-\mu_X^2]\,du.$$
+$$V_L=\frac2L\int_0^L(1-\frac{u}{L})[R_X(u)-\mu_X^2]\,du.$$
 教材第 342 至 344 页的均值判据要求 $V_L\to0$。取 $L=2T$ 对应双边窗口，取 $L=T$ 对应单边窗口。若 $R_X(u)$ 有极限，只需检查该极限是否为 $\mu_X^2$。没有极限时仍可直接检查积分。`],
 ['把同一方法用到乘积上',r`固定 $\tau$，令 $Z(t)=X(t)X(t+\tau)$。在相应四阶矩存在且 $B(u)=E[Z(t)Z(t+u)]$ 只依赖时差时，将判据中的 $R_X(u)-\mu_X^2$ 换成 $B(u)-R_X^2(\tau)$，即可检查自相关的时间平均。互相关也可对 $X(t)Y(t+\tau)$ 同样处理。方差趋零直接保证均方收敛。教材按时间平均极限存在、相应运算可交换的框架讨论，不能把任意序列的均方收敛直接说成几乎处处收敛。`],
 ['有限观测如何估计',r`只有 $[0,T]$ 上一条记录 $x(t)$ 时，平稳条件下用
@@ -89,7 +89,7 @@ quiz:[r`若 $R_X(0)=4$，下列哪个自相关值一定不可能出现？`,['−
 title:'平稳随机过程的功率谱密度',page:347,
 lead:r`一段不断延续的振动，总能量可能越积越多。若关心能量主要集中在哪些频率，应观察每单位时间的平均功率。`,
 parts:[
-['先截取有限时间的记录',r`本章用角频率 $\omega$。有限能量实信号的傅里叶变换记作 $F_x(\omega)=\int_{\mathbb R}x(t)e^{-i\omega t}\,dt$，逆变换带系数 $1/(2\pi)$，指数改为正号。必要时在均方意义下理解。帕塞瓦尔等式给出
+['先截取有限时间的记录',r`本章用角频率 $\omega$。有限能量实信号的傅里叶变换记作 $F_x(\omega)=\int_{\mathbb R}x(t)e^{-i\omega t}\,dt$，逆变换带系数 $\frac{1}{2\pi}$，指数改为正号。必要时在均方意义下理解。帕塞瓦尔等式给出
 $$\int_{\mathbb R}x^2(t)\,dt=\frac1{2\pi}\int_{\mathbb R}|F_x(\omega)|^2\,d\omega.$$
 对总能量无限的记录，先保留 $[-T,T]$ 内的曲线，其余置零，记其变换为 $F_x(\omega,T)$。将等式除以记录长度 $2T$，再考虑 $T\to\infty$ 的极限。`],
 ['功率怎样分给各个频率',r`对实平稳过程，在相应极限存在且可交换极限与积分时，
@@ -98,10 +98,10 @@ $$S_X(\omega)=\lim_{T\to\infty}\frac{E|F_X(\omega,T)|^2}{2T},\qquad R_X(0)=\frac
 ['维纳–辛钦公式',r`若 $\int_{\mathbb R}|R_X(\tau)|\,d\tau<\infty$，本章用变换对
 $$S_X(\omega)=\int_{\mathbb R}R_X(\tau)e^{-i\omega\tau}\,d\tau,\qquad
 R_X(\tau)=\frac1{2\pi}\int_{\mathbb R}S_X(\omega)e^{i\omega\tau}\,d\omega.$$
-展开有限记录的变换模平方，按时差合并，得到权重 $1-|\tau|/(2T)$（$|\tau|\le2T$）。当窗口不断增大，固定时差的权重趋于 1，得到上式。利用偶性，正变换可写成 $2\int_0^\infty R_X(\tau)\cos(\omega\tau)d\tau$。`],
-['查表时核对尺度',r`常用变换对为 $e^{-a|\tau|}\leftrightarrow 2a/(a^2+\omega^2)$（$a>0$）。若再乘 $\cos(\omega_0\tau)$，谱向左右各平移 $\omega_0$，每份权重减半。有理谱可先拆成部分分式，再逐项还原。约分后若分子、分母是次数分别为 $2n,2m$ 的偶多项式，有限功率要求 $m>n$，且分母不能有实根。
+展开有限记录的变换模平方，按时差合并，得到权重 $1-\frac{|\tau|}{2T}$（$|\tau|\le2T$）。当窗口不断增大，固定时差的权重趋于 1，得到上式。利用偶性，正变换可写成 $2\int_0^\infty R_X(\tau)\cos(\omega\tau)d\tau$。`],
+['查表时核对尺度',r`常用变换对为 $e^{-a|\tau|}\leftrightarrow \frac{2a}{a^2+\omega^2}$（$a>0$）。若再乘 $\cos(\omega_0\tau)$，谱向左右各平移 $\omega_0$，每份权重减半。有理谱可先拆成部分分式，再逐项还原。约分后若分子、分母是次数分别为 $2n,2m$ 的偶多项式，有限功率要求 $m>n$，且分母不能有实根。
 
-**教材第 351 页表 14-1 的尺度提醒。** 依本节公式，第 2 行左侧印成 $\max(1-|\tau|,0)$，对应右式应取 $T=1$。一般式 $\max(1-|\tau|/T,0)$ 对应 $4\sin^2(\omega T/2)/(T\omega^2)$，零频极限为 $T$。第 4 行若谱为矩形 $\chi_{[-\omega_0,\omega_0]}(\omega)$，逆变换是 $\sin(\omega_0\tau)/(\pi\tau)$，零点为 $\omega_0/\pi$。若采用表左侧的 $\sin(\omega_0\tau)/(\omega_0\tau)$，矩形谱高度应为 $\pi/\omega_0$（$\omega_0>0$，端点不影响积分）。`],
+**教材第 351 页表 14-1 的尺度提醒。** 依本节公式，第 2 行左侧印成 $\max(1-|\tau|,0)$，对应右式应取 $T=1$。一般式 $\max(1-\frac{|\tau|}{T},0)$ 对应 $\frac{4\sin^2(\frac{\omega T}{2})}{T\omega^2}$，零频极限为 $T$。第 4 行若谱为矩形 $\chi_{[-\omega_0,\omega_0]}(\omega)$，逆变换是 $\frac{\sin(\omega_0\tau)}{\pi\tau}$，零点为 $\frac{\omega_0}{\pi}$。若采用表左侧的 $\frac{\sin(\omega_0\tau)}{\omega_0\tau}$，矩形谱高度应为 $\frac{\pi}{\omega_0}$（$\omega_0>0$，端点不影响积分）。`],
 ['谱线、冲激和白噪声',r`狄拉克冲激用筛选性质 $\int\delta(t-t_0)g(t)\,dt=g(t_0)$ 表示（$g$ 在 $t_0$ 连续）。按广义函数理解，$1\leftrightarrow2\pi\delta(\omega)$，$\delta(\tau)\leftrightarrow1$，所以
 $$A\cos(\omega_0\tau)\ \longleftrightarrow\ A\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)].$$
 零均值、全频带功率谱为常数 $S_0>0$ 的理想白噪声满足 $R_X(\tau)=S_0\delta(\tau)$。不同时间不相关。连续时间理想白噪声的全频带功率无限，实际测量要考虑带宽。`]
@@ -125,9 +125,9 @@ terms:{
 '离散谱':r`功率集中在个别频率的谱，用冲激及其权重表示。`,
 '白噪声':r`均值为零、功率谱为正常数的理想噪声过程。`
 },
-example:r`给定 $S_X(\omega)=(\omega^2+4)/[(\omega^2+1)(\omega^2+9)]$。拆分得 $\frac{3/8}{\omega^2+1}+\frac{5/8}{\omega^2+9}$，分别和 $2a/(a^2+\omega^2)$ 比较，得 $R_X(\tau)=\tfrac3{16}e^{-|\tau|}+\tfrac5{48}e^{-3|\tau|}$。代入 $\tau=0$，平均功率为 $7/24$。`,
+example:r`给定 $S_X(\omega)=\frac{\omega^2+4}{(\omega^2+1)(\omega^2+9)}$。拆分得 $\frac{\frac{3}{8}}{\omega^2+1}+\frac{\frac{5}{8}}{\omega^2+9}$，分别和 $\frac{2a}{a^2+\omega^2}$ 比较，得 $R_X(\tau)=\tfrac3{16}e^{-|\tau|}+\tfrac5{48}e^{-3|\tau|}$。代入 $\tau=0$，平均功率为 $\frac{7}{24}$。`,
 tip:r`本章的频率变量是角频率 $\omega$。换成普通频率 $f$ 时有 $\omega=2\pi f$，积分的系数也要跟着变。冲激谱看的是权重，图中箭头没有普通曲线的高度意义。`,
-quiz:[r`按教材双边角频率约定，若功率谱总面积为 $6\pi$，平均功率是多少？`,['3',r`$6\pi$`,'6'],0,r`总面积除以 $2\pi$，即 $R_X(0)=6\pi/(2\pi)=3$。`]
+quiz:[r`按教材双边角频率约定，若功率谱总面积为 $6\pi$，平均功率是多少？`,['3',r`$6\pi$`,'6'],0,r`总面积除以 $2\pi$，即 $R_X(0)=\frac{6\pi}{2\pi}=3$。`]
 }
 ]
 }
