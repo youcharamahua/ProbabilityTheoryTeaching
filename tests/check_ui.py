@@ -100,6 +100,21 @@ with sync_playwright() as p:
         click('random')
         page.locator('#overlay .choices button').first.click()
         click('close')
+        page.goto(url+'#learn/2.2')
+        page.wait_for_selector('.dist-case')
+        page.locator('#s2 details').first.evaluate("el=>el.open=true")
+        page.locator('[data-dist=bin] input').first.press('ArrowLeft')
+        params=page.locator('[data-dist=bin] .dist-values').inner_text()
+        page.click('[data-combo=C]')
+        assert page.locator('#s2 .dist-panel msubsup').first.text_content()=='Cnk'
+        assert page.locator('#s2 details[open] msubsup').first.text_content()=='C52'
+        assert page.locator('[data-dist=bin] .dist-values').inner_text()==params
+        page.reload()
+        assert page.locator('[data-combo=C]').get_attribute('aria-pressed')=='true'
+        assert page.locator('#s6 .dist-panel msubsup').count()==3
+        page.click('[data-combo=brackets]')
+        assert page.locator('#s6 .dist-panel msubsup').count()==0
+        page.click('[data-combo=C]')
         report=page.evaluate(r"""async()=>{
          const failures=[], checked={lessons:0,tasks:0,labs:0}, overflows=[]
          const check=name=>{

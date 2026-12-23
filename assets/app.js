@@ -21,11 +21,47 @@ const button=(act,ic,title,style='',text=false)=>`<button type="button" title="$
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const parser=markdownit({html:false,breaks:true,linkify:false})
 const errors=[]
+// Let KaTeX parse the arguments, including grouped and nested expressions.
+function typeset(expr,displayMode){
+ const macros=state.comboC?{'\\binom':'{C_{#1}^{#2}}','\\tbinom':'{\\textstyle C_{#1}^{#2}}','\\dbinom':'{\\displaystyle C_{#1}^{#2}}'}:{}
+ return katex.renderToString(expr.trim(),{displayMode,macros,throwOnError:true,trust:false,strict:'ignore',output:'htmlAndMathml'})
+}
+function combinationPicker(){
+ return `<div class="combo-pick" role="group" aria-label="组合数写法">
+ <span>组合数</span>
+ <button type="button" data-combo="brackets" aria-pressed="${!state.comboC}" aria-label="组合数使用括号写法" title="括号写法，上方为总数，下方为选取数">
+ <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M10 3Q2 15 10 27M22 3Q30 15 22 27" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="12" text-anchor="middle">n</text><text x="16" y="25" text-anchor="middle">k</text></svg></button>
+ <button type="button" data-combo="C" aria-pressed="${!!state.comboC}" aria-label="组合数使用 C 写法" title="C 写法，下标为总数，上标为选取数">
+ <svg viewBox="0 0 32 30" aria-hidden="true"><text x="3" y="22" font-size="21">C</text><text x="20" y="12">k</text><text x="19" y="26">n</text></svg></button>
+ </div>`
+}
+function setCombination(useC){
+ if(!!state.comboC===useC)return
+ state.comboC=useC
+ persist()
+ $$('[data-combo]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.combo==='C')===useC)))
+ // The original TeX lives in the MathML annotation. Leave inputs and open steps intact.
+ for(const node of $$('annotation[encoding="application/x-tex"]')){
+  const expr=node.textContent
+  if(!/\\[dt]?binom(?![A-Za-z])/.test(expr))continue
+  const display=node.closest('.katex-display')
+  const old=display||node.closest('.katex')
+  const template=document.createElement('template')
+  template.innerHTML=typeset(expr,!!display)
+  const updated=template.content.firstElementChild
+  old.replaceWith(updated)
+  if(updated.clientWidth&&updated.scrollWidth>updated.clientWidth+3){
+   updated.classList.add('long-equation')
+   updated.title='点击放大公式'
+  }
+ }
+ notify(useC?'已切换到 C 写法，n 在下，k 在上':'已切换到括号写法，n 在上，k 在下')
+}
 function md(x,block=false){
   const math=[]
   const raw=String(x??'').replace(/(\${1,2})([^$]+?)\1/g,(_,token,expr)=>{
     let d=token.length===2, html=''
-    try{html=katex.renderToString(expr.trim(),{displayMode:d,throwOnError:true,trust:false,strict:'ignore',output:'htmlAndMathml'})}
+    try{html=typeset(expr,d)}
     catch(e){errors.push([expr,e.message]);html=`<code class="error">${esc(expr)}</code>`}
     return '∯'+(math.push(html)-1)+'∯'
   })
@@ -64,7 +100,7 @@ function sidebar(){
 function header(){
  topbar.innerHTML=`${button('toggle','panel-left','切换侧栏','bare expandmenu')}
  <button class="searchbar" data-act="search">${icons('search',18)}<span>搜索知识点、公式或题号</span><kbd>Ctrl K</kbd></button>
- <div class="tools"><button data-act="reader" class="source">${icons('book-open',18)}<span>教材对照</span></button><i></i>
+ <div class="tools">${combinationPicker()}<button data-act="reader" class="source">${icons('book-open',18)}<span>教材对照</span></button><i></i>
  ${button('theme',dark()?'sun':'moon',dark()?'浅色模式':'深色模式','bare')}
  ${active==='learn'||active==='task'?button('font','a-large-small','切换字号','bare'):''}</div>`
 }
@@ -425,6 +461,7 @@ function click(e){
   return
  }
  if(d.ch){openChapter=openChapter===+d.ch?0:+d.ch;sidebar();if(openChapter)document.querySelector('.children')?.scrollIntoView({block:'nearest'});return}
+ if(d.combo){setCombination(d.combo==='C');return}
  if(d.choice!==undefined){quizChoose(b);return}
  if(d.tag){tagFilter=d.tag;taskFilter='all';goto('#work/0');return}
  if(d.jump){document.getElementById(d.jump).scrollIntoView({behavior:'smooth'});return}
