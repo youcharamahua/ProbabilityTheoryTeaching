@@ -8,6 +8,7 @@
 
 <p align="center">
   <strong><a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/">在线学习 ↗</a></strong>　·　
+  <a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/#start">零基础入门</a>　·　
   <a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/#labs">互动实验</a>　·　
   <a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/#work">课后题库</a>　·　
   <a href="https://youcharamahua.github.io/ProbabilityTheoryTeaching/#formula">公式速查</a>　·　
@@ -17,6 +18,14 @@
 [![打开概率手记，进入章节导览](docs/home.png)](https://youcharamahua.github.io/ProbabilityTheoryTeaching/)
 
 <p align="center"><strong>15 章讲义　 ·　 73 个互动实验　 ·　 375 道分步题解　 ·　 689 条术语释义　 ·　 66 张公式卡</strong></p>
+
+## 第一次接触概率？
+
+先打开[两次抛硬币的小实验](https://youcharamahua.github.io/ProbabilityTheoryTeaching/#start)。从四张卡里挑出恰好一次正面，再加上「至少一次正面」的条件，看看为什么计算概率的分母会变。做完三题，可以按五段学习路线继续。求和、阶乘、导数与积分的读法在路线下方。
+
+73 个学习单元都配了一个符号读法和小例子。点击「看例子」可跳转到对应的基础知识，遇到习题也能在题干下先看例子。随堂自测对 146 个错误选项分别给出提示，完整思路按需展开。随机练习默认从最近阅读的章节抽题，第一次使用从第一章开始。也可只练已学小节或错题。
+
+![抛硬币入门课，点选满足条件的记录](docs/start.png)
 
 ## 今天想学什么？
 
@@ -156,9 +165,10 @@ python -m http.server 8000 --bind 127.0.0.1
 ```sh
 node tests/verify.cjs
 python tests/check_ui.py
+python tests/first_steps.py
 ```
 
-第一项需要 Node.js，使用仓库内置 KaTeX。第二项需要已有的 Python、Playwright 和 Chrome，会在独立浏览器上下文中检查桌面与手机宽度的布局及交互。普通学习无需这些开发工具。
+第一项需要 Node.js，使用仓库内置 KaTeX。后两项需要已有的 Python、Playwright 和 Chrome，分别检查全站布局及交互、入门课和错题重练。普通学习无需这些开发工具。
 
 ## 反馈与许可
 

@@ -204,14 +204,14 @@ summary{list-style:none;display:flex;align-items:center;gap:12px;font-weight:580
 summary::-webkit-details-marker{display:none}
 summary:hover{color:var(--brand)}
 summary .ico{margin-left:auto;color:var(--muted)}
-details[open] .ico:last-child{transform:rotate(45deg)}
+details[open]>summary>.ico:last-child{transform:rotate(45deg)}
 details>.prose,.def{padding:0 5px 14px}
 .quiz{padding:23px;border:1px solid var(--line);border-radius:14px}
 .choices{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .choices button{justify-content:start;padding:12px 14px;text-align:left;border:1px solid var(--line);border-radius:10px;gap:12px;display:flex}
 .choices span{min-width:0}
 .choices b{font:600 14px/26px "Segoe UI",sans-serif;background:var(--light);text-align:center;width:26px;border-radius:7px;flex:none}
-.choices button:not(:disabled):hover,.choices .good{background:var(--wash);border-color:var(--brand)}
+.choices button:not(:disabled):not(.bad):hover,.choices .good{background:var(--wash);border-color:var(--brand)}
 .choices button.bad{background:var(--warm);border-color:var(--gold)}
 .feedback:not(:empty){margin-top:16px;font-size:15px}
 .feedback strong{display:block;color:var(--brand)}

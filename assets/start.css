@@ -1,0 +1,79 @@
+/* Learning aids use the same chapter palette, in both colour schemes. */
+.intro-links,.start-link,.miss-link,.bridge-foot,.coin-status,.coin-board>*,.coin-actions,.scope-picker{display:flex;align-items:center;gap:12px}
+.intro-links{margin-top:16px;flex-wrap:wrap}
+.start-link,.miss-link{flex:1 1 270px;border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:14px 20px;color:var(--title);font-weight:620}
+.start-link:hover,.miss-link:hover{border-color:var(--brand)}
+.start-link>.ico,.course-trail .ico{margin-left:auto;color:var(--brand)}
+.start-link small,.course-trail small{display:block;font-weight:400;color:var(--sub);margin-top:2px;font-size:13px}
+.miss-link{flex:0 1 auto;color:var(--gold);background:var(--warm);min-height:48px}
+.coin-mini,.coin-duo{display:flex;justify-content:center;align-items:center}
+.coin-mini{padding:0 6px 0 1px}
+.coin{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:700 20px var(--serif);outline:1px solid #ffffff96;outline-offset:-5px;border:1px solid #122d3112;box-shadow:0 3px 0 #1736362e,inset 1px 2px 3px #ffffff90}
+.heads{background:#ffd688;color:#784510}
+.tails{background:#a2dfd1;color:#0a574e}
+.coin-mini .coin{width:34px;height:34px;font-size:15px;transform:rotate(-12deg)}
+.coin-mini .coin+.coin{margin-left:-9px;transform:translateY(3px) rotate(12deg)}
+.start-wrap{max-width:825px;margin:0 auto}
+.start-wrap h2{margin:30px 0 15px;font-size:20px}
+.coin-lab{padding:clamp(18px,3vw,36px);border:1px solid var(--line);background:var(--panel);border-radius:18px;box-shadow:var(--shadow);scroll-margin:90px}
+.coin-status{color:var(--brand);justify-content:space-between;font-size:14px}
+.coin-status span{font-size:13px;color:var(--sub)}
+.coin-lab h1{font-size:clamp(22px,2.1vw,29px);margin:15px 0 12px;line-height:1.45;outline:none}
+.coin-lab p{font-size:16px;margin:12px 0;line-height:1.8}
+.coin-lab .row,.feedback .row,.bridge-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.coin-lab .row{margin-top:15px}
+.coin-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.coin-board>*{justify-content:center;flex-direction:column;padding:18px 3px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--light);min-width:0}
+.coin-board button:hover{border-color:var(--brand)}
+.coin-board>* small{font-weight:550;color:var(--sub);font-size:13px}
+.coin-duo{gap:7px}
+.coin-board .excluded{opacity:.56;text-decoration:line-through}
+.coin-lab .chosen,.coin-board [aria-pressed=true]{background:var(--wash);border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.coin-board [aria-pressed=true] small,.coin-board .chosen small{color:var(--accent);font-weight:700}
+.coin-actions button{min-width:0;flex:1;height:63px;font-size:17px}
+.coin-lab .coin-actions button.try-again{background:var(--warm);color:var(--gold);border-color:var(--gold)}
+#coin-note:not(:empty){padding:15px 18px;border-radius:12px;margin-top:14px}
+#coin-note p{margin:3px 0 0;font-size:15px}
+#coin-note.right{background:var(--wash)}
+#coin-note.again{background:var(--warm)}
+#coin-note.again b{color:var(--gold)}
+#coin-note.right b{color:var(--brand)}
+.course-trail{background:var(--panel);border:1px solid var(--line);padding:0 20px;border-radius:15px}
+.course-trail a{display:flex;align-items:center;padding:15px 0;gap:14px;font-weight:630}
+.course-trail a+a{border-top:1px solid var(--line)}
+.course-trail b{border-radius:11px;min-width:38px;line-height:38px;color:var(--brand);background:var(--wash);text-align:center}
+.course-trail a:hover{color:var(--brand)}
+.math-tools{margin:18px auto 45px}
+.compare-cases{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.compare-cases div{padding:16px;background:var(--wash);border-radius:12px}
+.compare-cases b{display:block;font-size:1.6em;margin-top:8px;color:var(--accent)}
+details.bridge{margin:20px 0 16px;background:var(--light);border:1px solid var(--line);border-radius:12px;padding:0 16px;font-size:.94em}
+.bridge summary{padding:12px 0;line-height:1.6;color:var(--accent);gap:7px}
+.bridge summary>span{min-width:0;flex:1;overflow-wrap:anywhere}
+.bridge summary em{font-weight:500;font-style:normal;color:var(--sub);margin-left:5px}
+.bridge summary small{font-size:13px;flex:none}
+.bridge>.prose{padding:1px 0 10px;font-size:1em}
+.bridge-foot{border-top:1px solid var(--line);padding:12px 0;justify-content:space-between;color:var(--brand);font-size:.94em}
+.bridge-foot a{gap:5px}
+.bridge-foot a:hover{text-decoration:underline}
+.scope-picker{padding-bottom:18px;font-size:14px}
+.scope-picker select{min-width:0;flex:1;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--light);padding:8px}
+.feedback details.quiz-explain summary{font-size:14px;color:var(--brand)}
+.coin-lab button[hidden]{display:none}
+@media(max-width:620px){
+ .start-link{padding:12px;gap:8px;font-size:14px}
+ .start-link small{font-size:12px}
+ .miss-link{flex:1;font-size:14px;padding:8px;min-width:160px}
+ .intro-links{gap:9px;margin-top:12px}
+ .coin-mini .coin{width:29px;height:29px;font-size:14px}
+ .coin-board{grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+ .coin-board>*{padding:13px 0 8px;gap:8px}
+ .coin-lab .coin{width:36px;height:36px;font-size:16px}
+ .coin-lab p{font-size:15px}
+ .coin-lab .row{gap:8px}
+ .coin-lab .primary{padding:0 12px}
+ .course-trail{padding:0 14px}
+ .compare-cases div{padding:10px}
+ details.bridge{padding:0 11px;font-size:14px}
+ .bridge summary em{display:block;margin:4px 0 0;font-size:13px}
+}

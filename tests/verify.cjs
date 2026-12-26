@@ -33,16 +33,23 @@ function check(s,who){
  if(raw.includes('$')||/[\x00-\x08\x0b-\x1f]/.test(raw))fail.push([who,raw,'check literal characters'])
 }
 const ids=[]
+const {Bridges,QuizHints}=vm.runInNewContext(['bridges','hints'].map(n=>fs.readFileSync('data/'+n+'.js','utf8')).join('\n')+'\n;({Bridges,QuizHints})')
 chapters.forEach((pages,n)=>{
  const c=n+1,x=CH[c]
  assert.deepEqual(Array.from(x,l=>l.page),pages)
  x.forEach((l,i)=>{
   const id=c+'.'+(i+1)
+  const rec=Bridges[id],feedback=QuizHints[id]
+  assert(rec?.symbol&&rec.meaning&&rec.example&&(!rec.previous?id==='1.1':ids.includes(rec.previous)),id)
+  assert(feedback?.length===l.quiz[1].length-1&&feedback.every(Boolean)&&new Set(feedback).size===feedback.length,id)
+  check(['$'+rec.symbol+'$',rec.example,...feedback],id+' starter')
   ids.push(id);words+=Object.keys(l.terms).length
   assert(l.lead&&l.parts.length>=2&&l.parts.every(p=>p.length===2&&p.every(Boolean))&&l.example&&l.tip&&l.title&&l.quiz.length===4&&l.quiz[1][l.quiz[2]]&&l.quiz[3]&&Object.keys(l.terms).length,id)
   check(l,id)
  })
 })
+assert.equal(Object.keys(Bridges).length,ids.length)
+assert.equal(Object.keys(QuizHints).length,ids.length)
 exercises.forEach((set,i)=>{
  const c=i+1,hw=HW[c]
  assert(index.includes('data/hw'+c+'.js'))

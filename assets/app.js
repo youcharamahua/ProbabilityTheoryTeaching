@@ -117,7 +117,7 @@ function toggle(key,x){if(state[key].includes(x))state[key]=state[key].filter(y=
 const dark=()=>document.documentElement.classList.contains('dark')
 const learned=()=>mainLessons.filter(l=>state.learned.includes(l.id)).length
 const topicLink=(id)=>{let l=byID(id);return l?`<a class="tag" href="${l.url}">${l.code} ${esc(l.title)} ${icons('arrow-up-right',14)}</a>`:''}
-const quickLinks=[['home','layout-grid','学习总览'],['work','notebook-pen','课后习题'],['labs','flask-conical','互动实验'],['terms','book-a','公式与术语'],['saved','bookmark','收藏与笔记']]
+const quickLinks=[['home','layout-grid','学习总览'],['start','lightbulb','零基础入门'],['work','notebook-pen','课后习题'],['labs','flask-conical','互动实验'],['terms','book-a','公式与术语'],['saved','bookmark','收藏与笔记']]
 function sidebar(){
  const percent=Math.round(100*learned()/mainLessons.length)||0, scroll=$('.sidebody')?.scrollTop||0
  const here=active==='formula'?'terms':active==='task'?'work':active==='lab'?'labs':active
@@ -158,6 +158,7 @@ function home(){
  <div class="actions"><a class="primary" href="${target?.url}">${last?'继续学习':'开始学习'} ${icons('arrow-right',18)}</a>
  <button class="outline" data-act="random">${icons('shuffle',17)} 随机练习</button></div></div>
  <button class="change" data-act="surface" title="调整曲面相关系数" aria-label="调整曲面相关系数">${icons('rotate-cw',17)}</button></section>
+ ${FirstSteps.welcome()}
  <section class="collection"><div class="collection-head"><h2>章节导览</h2><div class="layouts">${button('grid','layout-grid','网格视图',state.layout==='grid'?'selected':'')+button('list','list','列表视图',state.layout==='list'?'selected':'')}</div></div>
  <div class="group">${groups.map((s,i)=>`<button data-group="${i}" class="${i===group?'selected':''}">${s}</button>`).join('')}</div>
  <div id="gallery">${chapterCards()}</div></section>
@@ -199,9 +200,9 @@ function runLab(){
  el.querySelector('[data-act="reset-lab"]').onclick=()=>{seed=1;inputs.forEach((t,i)=>t.value=lab.controls[i][4]);update()}
  update()
 }
-function quiz(l){
+function quiz(l,inDialog=false){
  const [q,options]=l.quiz
- return `<section class="quiz" id="quiz" data-ref="${l.id}"><div class="subhead">${icons('circle-help',20)} 随堂自测</div>
+ return `<section class="quiz" id="${inDialog?'quick-quiz':'quiz'}" data-ref="${l.id}"><div class="subhead">${icons('circle-help',20)} 随堂自测</div>
  ${prose(q)}<div class="choices">${options.map((s,i)=>`<button data-choice="${i}"><b>${'ABCD'[i]}</b><span>${md(s)}</span></button>`).join('')}</div>
  <div class="feedback" aria-live="polite"></div></section>`
 }
@@ -210,7 +211,12 @@ function quizChoose(b){
  q.querySelectorAll('.choices button').forEach(t=>t.classList.remove('bad'))
  b.classList.add(yes?'good':'bad')
  if(yes)q.querySelectorAll('.choices button').forEach(t=>t.disabled=true)
- q.querySelector('.feedback').innerHTML=(yes?'<strong>答对了</strong>':'<strong class="wrong">再想想</strong>')+md(l.quiz[3])+`<div class="row">${button('retry','rotate-ccw','重新作答','plain',true)}${overlay.open?button('random','shuffle','下一题','plain',true):''}</div>`
+ const choice=Number(b.dataset.choice),hint=QuizHints[l.id][choice<answer?choice:choice-1]
+ const feedback=q.querySelector('.feedback')
+ feedback.innerHTML=yes?`<strong>答对了</strong>${md(l.quiz[3])}`:
+  `<strong class="wrong">再想想</strong>${md(hint)}
+  <details class="quiz-explain"><summary>展开完整思路 ${icons('plus',16)}</summary>${prose(l.quiz[3])}</details>`
+ feedback.innerHTML+=`<div class="row">${button('retry','rotate-ccw','重新作答','plain',true)}${overlay.contains(q)?button('random','shuffle','下一题','plain',true):yes?'<button data-act="learn-next" class="outline">学完并继续 '+icons('arrow-right',15)+'</button>':'<button class="plain" data-act="help-quiz">回看小例子</button>'}</div>`
  state.quiz[l.id]=yes;persist()
 }
 function smallTask(t){
@@ -233,6 +239,7 @@ function renderLearn(l){
  main.innerHTML=crumb([[null,chText(l.ch)+(l.ch===16?'':' · '+names[l.ch])],[null,l.title]])+`
  <div class="reading"><article><div class="chapter-meta"><span>${l.code}</span>${handy(l)}</div>
  <h1>${esc(l.title)}</h1><div class="lead">${md(l.lead)}</div>
+ ${FirstSteps.bridge(l)}
  ${l.models?Discrete.guide(l):''}
  ${parts.map(([h,x],i)=>`<section class="lesson-block" id="s${i}"><h2>${md(h)}</h2>${prose(x)}${l.models&&i>0?Discrete.block(l.models[i-1],i):''}</section>${i===labAfter?labBlock(l.id):''}`).join('')}
  <section class="example" id="example"><div class="subhead">${icons('pencil-line')} 算一算</div>${prose(l.example)}</section>
@@ -269,6 +276,7 @@ function renderTask(t){
  <div class="reading"><article class="exercise"><div class="chapter-meta"><span>${number(t.ch)} · 第 ${t.n} 题</span>${handy(t)}</div>
  <h1>${esc(t.title)}</h1><div class="tags">${t.tags.map(x=>`<button class="tag" data-tag="${esc(x)}">${md(x)}</button>`).join('')}</div>
  <div class="paperframe"><div class="subhead">题意重述</div>${prose(t.question)}${t.promptDiagram||""}</div>
+ ${FirstSteps.bridge(byID(t.refs[0]),true)}
  <div class="row solve">
  <div class="derivation"><span aria-live="polite">本题有 ${t.steps.length} 步推导</span><progress aria-label="推导进度" value="0" max="${t.steps.length}"></progress></div>
  <button class="plain" data-act="back-step" hidden>上一步</button><button class="primary" data-act="step">${icons('lightbulb')} 给我提示</button><button class="outline" data-act="solve">查看完整解答</button></div>
@@ -347,11 +355,12 @@ function saved(){
  let list=[...lessons,...tasks].filter(x=>state.stars.includes(x.url)||state.notes[x.url])
  let mistakes=lessons.filter(l=>state.quiz[l.id]===false)
  main.innerHTML=intro('收藏与笔记','记录保存在当前浏览器，可随时回到对应的章节或习题。')+
- (mistakes.length?`<section class="panel"><h2>待复习的随堂自测</h2>${mistakes.map(shortLesson).join('')}</section>`:'')+
+ (mistakes.length?`<section class="panel"><h2>待复习的随堂自测</h2>${mistakes.map(l=>shortLesson({...l,url:l.url+'/quiz'})).join('')}</section>`:'')+
  (list.length?list.map(x=>`<section class="panel saved">${x.n?smallTask(x):shortLesson(x)}${state.notes[x.url]?prose(state.notes[x.url]):''}${state.stars.includes(x.url)?'<small>已收藏</small>':''}</section>`).join(''):empty('在讲义或习题里点收藏图标，或者写下你的第一篇笔记。','learn/1.1','阅读讲义'))
 }
 const searchItems=[
- ...lessons.map(l=>[l.url,l.code+' '+l.title,names[l.ch],l.lead+JSON.stringify(l.parts)+JSON.stringify(l.models||[])+l.example,'book-open']),
+ ['#start','零基础入门','抛硬币 · 路线与基础符号','新手 概率第一课 先修 求和 积分 导数 阶乘','lightbulb'],
+ ...lessons.map(l=>[l.url,l.code+' '+l.title,names[l.ch],l.lead+JSON.stringify(Bridges[l.id])+JSON.stringify(l.parts)+JSON.stringify(l.models||[])+l.example,'book-open']),
  ...tasks.map(t=>[t.url,number(t.ch)+' 第'+t.n+'题 · '+t.title,t.tags.join('、'),t.id+' '+t.ch+'.'+t.n+' '+t.law+t.idea+t.question,'notebook-pen']),
  ...FORMULAS.map(([id,name,eq,use],i)=>['#formula/'+i,name,'公式 · '+id+' '+byID(id).title,eq+use,'sigma']),
  ...terms.map((t,i)=>[t.l.url+'/t'+i,t.term,t.l.code+' '+t.l.title,t.def,'book-a']),
@@ -430,11 +439,19 @@ function formulaHome(){
   $('#form-q').oninput=render
   $('#form-ch').onchange=render
 }
-let recentQuiz=''
+let recentQuiz='',quizScope='1'
 function randomQuiz(){
- const pool=mainLessons.filter(l=>l.id!==recentQuiz)
- const l=pool[Math.floor(Math.random()*pool.length)];recentQuiz=l.id
- pop(`<div class="dialog-title"><strong>随机练习 · ${chText(l.ch)}</strong>${closeBtn()}</div>${quiz(l)}<div class="footnote">${topicLink(l.id)}${button('random','shuffle','换一道','plain',true)}</div>`,'random')
+ const scopes=[...chapters.map(c=>[String(c),number(c)+' · '+names[c]]),['learned','已学小节'],['missed','待复习错题'],['any','全书讲义']]
+ const pool=quizScope==='missed'?lessons.filter(l=>state.quiz[l.id]===false):
+  mainLessons.filter(l=>quizScope==='any'||(quizScope==='learned'?state.learned.includes(l.id):l.ch===Number(quizScope)))
+ const candidates=pool.length>1?pool.filter(l=>l.id!==recentQuiz):pool
+ const l=candidates[Math.floor(Math.random()*candidates.length)]
+ if(l)recentQuiz=l.id
+ const html=l?quiz(l,true)+`<div class="footnote">${topicLink(l.id)}${pool.length>1?button('random','shuffle','换一道','plain',true):''}</div>`:
+  `<p>${quizScope==='missed'?'没有待复习的错题。答错的随堂自测会出现在这里。':'还没标记学完的小节。可以先选第一章，或学完一节再来。'}</p><a class="outline" href="#learn/1.1">第一节 · 随机试验</a>`
+ pop(`<div class="dialog-title"><strong>随机练习</strong>${closeBtn()}</div>
+  <label class="scope-picker">出题范围<select id="quiz-scope">${scopes.map(([v,n])=>`<option value="${v}" ${quizScope===v?'selected':''}>${n}</option>`).join('')}</select></label>${html}`,'random')
+ $('#quiz-scope').onchange=e=>{quizScope=e.target.value;randomQuiz();$('#quiz-scope').focus()}
 }
 function route(){
  if(overlay.open)overlay.close()
@@ -451,6 +468,7 @@ function route(){
  document.body.classList.toggle('large',state.large)
  header();sidebar()
  switch(active){
+ case 'start':FirstSteps.routeStart();break
  case 'learn':renderLearn(current);break
  case 'work':work();break
  case 'task':renderTask(current);break
@@ -475,6 +493,10 @@ function route(){
  }
  if(active==='formula'&&arg!==undefined)$('#f-'+Number(arg))?.scrollIntoView({block:'center'})
  const fragment=location.hash.split('/')[2]
+ if(active==='learn'&&fragment==='quiz'){
+   const anchor=location.hash
+   document.fonts.ready.then(()=>{if(location.hash===anchor)$('#quiz')?.scrollIntoView({block:'center'})})
+ }
  if(active==='learn'&&fragment?.startsWith('t')){
   const t=terms[Number(fragment.slice(1))]
   if(t?.l===current){
@@ -550,9 +572,21 @@ function click(e){
   break
  }
  case 'font':state.large=!state.large;document.body.classList.toggle('large',state.large);persist();break
- case 'random':randomQuiz();break
+ case 'random':
+  if(!overlay.open)quizScope=String(byID(state.last)?.ch||1)
+  randomQuiz();break
+ case 'missed':quizScope='missed';randomQuiz();break
+ case 'help-quiz':{
+  const el=$('.bridge')
+  el.open=true;el.scrollIntoView({block:'center'});el.querySelector('summary').focus({preventScroll:true});break
+ }
+ case 'learn-next':{
+  if(!state.learned.includes(current.id))toggle('learned',current.id)
+  const next=lessons[lessons.indexOf(current)+1]
+  goto(next?.url||'#home');break
+ }
  case 'retry':{
-  let q=b.closest('.quiz');q.outerHTML=quiz(byID(q.dataset.ref));break
+  let q=b.closest('.quiz');q.outerHTML=quiz(byID(q.dataset.ref),overlay.contains(q));break
  }
  case 'star':toggle('stars',current.url);$('.handy').outerHTML=handy(current);notify(state.stars.includes(current.url)?'已加入收藏':'已取消收藏');break
  case 'note':note();break
