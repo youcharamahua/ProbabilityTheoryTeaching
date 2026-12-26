@@ -218,6 +218,7 @@ function quizChoose(b){
   <details class="quiz-explain"><summary>展开完整思路 ${icons('plus',16)}</summary>${prose(l.quiz[3])}</details>`
  feedback.innerHTML+=`<div class="row">${button('retry','rotate-ccw','重新作答','plain',true)}${overlay.contains(q)?button('random','shuffle','下一题','plain',true):yes?'<button data-act="learn-next" class="outline">学完并继续 '+icons('arrow-right',15)+'</button>':'<button class="plain" data-act="help-quiz">回看小例子</button>'}</div>`
  state.quiz[l.id]=yes;persist()
+ if(active==='home'&&$('.intro-links'))$('.intro-links').outerHTML=FirstSteps.welcome()
 }
 function smallTask(t){
  return `<a href="${t.url}" class="item"><span class="seq">${t.ch===16?'选':t.ch} · ${pad(t.n)}</span><div><strong>${esc(t.title)}</strong><small>${t.tags.map(x=>md(x)).join('　')}</small></div>${state.done.includes(t.id)?icons('circle-check'):state.review.includes(t.id)?icons('rotate-ccw'):icons('chevron-right',17)}</a>`

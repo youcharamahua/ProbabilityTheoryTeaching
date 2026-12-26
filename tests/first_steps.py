@@ -61,6 +61,7 @@ with sync_playwright() as driver:
         assert page.input_value('#quiz-scope')=='missed'
         click('#overlay [data-choice="1"]')
         click('[data-act=close]')
+        assert page.locator('.miss-link').count()==0
         click('[data-act=random]')
         assert page.input_value('#quiz-scope')=='1'
         page.select_option('#quiz-scope','15')
