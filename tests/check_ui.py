@@ -69,8 +69,19 @@ with sync_playwright() as p:
 
         click('step')
         assert page.locator('.step:visible').count()==1
+        click('step')
+        click('step')
+        assert page.locator('.derivation progress').evaluate('p=>p.value')==1
+        click('back-step')
+        assert page.locator('.step:visible').count()==2
+        assert page.locator('.derivation progress').evaluate('p=>p.value')==0
         click('solve')
         assert page.locator('.answer:visible').count()==1
+        click('back-step')
+        assert page.locator('.answer:visible').count()==0
+        assert page.locator('.step[hidden]').count()==2
+        click('step')
+        assert page.locator('.verify:visible').count()==1
         click('solve')
         assert page.locator('.step:visible').count()==0
         click('review')
@@ -138,6 +149,8 @@ with sync_playwright() as p:
            if(!$('.paperframe .prose').innerText.trim())failures.push([t.id,'question'])
            $('[data-act=solve]').click()
            if(!$('.answer').offsetWidth||$$('.step[hidden]').length)failures.push([t.id,'solution'])
+           const progress=$('.derivation progress')
+           if(progress.value!==t.steps.length || progress.max!==t.steps.length)failures.push([t.id,'step count'])
            check(t.id)
            checked.tasks++
          }

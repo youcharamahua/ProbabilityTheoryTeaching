@@ -269,29 +269,42 @@ function renderTask(t){
  <div class="reading"><article class="exercise"><div class="chapter-meta"><span>${number(t.ch)} · 第 ${t.n} 题</span>${handy(t)}</div>
  <h1>${esc(t.title)}</h1><div class="tags">${t.tags.map(x=>`<button class="tag" data-tag="${esc(x)}">${md(x)}</button>`).join('')}</div>
  <div class="paperframe"><div class="subhead">题意重述</div>${prose(t.question)}${t.promptDiagram||""}</div>
- <div class="row solve"><button class="primary" data-act="step">${icons('lightbulb')} 给我提示</button><button class="outline" data-act="solve">查看完整解答</button></div>
+ <div class="row solve">
+ <div class="derivation"><span aria-live="polite">本题有 ${t.steps.length} 步推导</span><progress aria-label="推导进度" value="0" max="${t.steps.length}"></progress></div>
+ <button class="plain" data-act="back-step" hidden>上一步</button><button class="primary" data-act="step">${icons('lightbulb')} 给我提示</button><button class="outline" data-act="solve">查看完整解答</button></div>
  <div id="solution">${parts.map(([h,v],i)=>`<section hidden class="step ${i===parts.length-2?'answer':i===parts.length-1?'verify':''}"><h3>${h}</h3>${prose(v)}${i===parts.length-2&&t.diagram?t.diagram:""}${i===parts.length-1&&answerPage?`<button class="tag" data-page="${answerPage}">${icons('book-open',16)} 书后对照 · 第 ${answerPage} 页</button>`:''}</section>`).join('')}</div>
  <div id="links"><h2>回到相关知识</h2><div class="tags">${t.refs.map(topicLink).join('')}</div></div>
  ${pager(tasks,t,true)}</article>
  <aside class="outline-nav"><b>${number(t.ch)} · 题号</b><div class="numbers">${HW[t.ch].map(x=>`<a href="#task/${t.ch}-${x.n}" class="${t.n===x.n?'now':state.done.includes(t.ch+'-'+x.n)?'done':''}">${x.n}</a>`).join('')}</div>${button('note','square-pen','写解题笔记','outline',true)}</aside></div>`
  stackPlotFractions(main)
 }
-function reveal(all=false){
- const steps=$$('.step'),first=steps.findIndex(x=>x.hidden)
- if(first===-1){steps.forEach(x=>x.hidden=true);$('#solution').before($('.solve'));$('.solve').scrollIntoView({block:'center'})}
- else{
-  if(all||first>=steps.length-2)steps.slice(first).forEach(x=>x.hidden=false)
-  else steps[first].hidden=false
-  $('#solution').after($('.solve'))
-  for(const el of $$('#solution .katex-display, #solution .prose .katex:not(.katex-display>.katex)')){
+function reveal(all=false,back=false){
+ const steps=$$('#solution .step'),total=steps.length,shown=total-$$('#solution .step[hidden]').length
+ // Idea and rule precede the derivation. Answer and verification open as a pair.
+ const count=back ? (shown===total?total-2:Math.max(0,shown-1))
+    : all ? (shown===total?0:total)
+    : shown>=total-2 ? total : shown+1
+ steps.forEach((s,i)=>s.hidden=i>=count)
+ const bar=$('.solve'),detail=$('#solution')
+ if(!count)detail.before(bar)
+ else detail.after(bar)
+ const n=total-4,done=Math.max(0,Math.min(n,count-2))
+ $('.derivation progress').value=done
+ $('.derivation span').textContent=!count?`本题有 ${n} 步推导`:count===total?'已展开答案与核对':count<=2?(count===1?'解题思路':'所用公式')+' · 共 '+n+' 步':`已读到第 ${done} 步，共 ${n} 步`
+ const next=$('[data-act="step"]')
+ next.hidden=count===total
+ next.innerHTML=icons('lightbulb')+(!count?'给我提示':count===1?'看所用公式':count>=total-2?'查看答案与核对':`看第 ${done+1} 步`)
+ $('[data-act="back-step"]').hidden=!count
+ $('[data-act="solve"]').textContent=count===total?'收起讲解':'查看完整解答'
+ for(const section of steps.slice(shown,count)){
+  for(const el of section.querySelectorAll('.katex-display, .prose .katex:not(.katex-display>.katex)')){
    if(el.clientWidth&&el.scrollWidth>el.clientWidth+3){el.classList.add('long-equation');el.title='点击放大公式'}
   }
-  if(steps[first].getBoundingClientRect().bottom>innerHeight-75)steps[first].scrollIntoView({behavior:'smooth',block:'start'})
  }
- const left=$$('.step[hidden]').length
- $('[data-act="step"]').hidden=!left
- $('[data-act="step"]').innerHTML=icons('lightbulb')+(left===steps.length?'给我提示':left<=2?'查看答案与核对':'展开下一步')
- $('[data-act="solve"]').textContent=left?'查看完整解答':'收起讲解'
+ const anchor=count===0?bar:steps[back?count-1:shown]
+ const rect=anchor.getBoundingClientRect()
+ if(rect.top<80||rect.bottom>innerHeight-80||bar.getBoundingClientRect().bottom>innerHeight&&!all)
+  anchor.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:count?'start':'center'})
 }
 const empty=(s,h='home',b='返回总览')=>`<div class="empty">${icons('notebook-text',34)}<p>${s}</p><a class="outline" href="#${h}">${b} ${icons('arrow-right')}</a></div>`
 function labHome(){
@@ -554,6 +567,7 @@ function click(e){
   notify(state[key].includes(current.id)?key==='review'?'已加入稍后再练':task?'已标记掌握':'已记录学习进度':'已取消标记')
   break
  }
+ case 'back-step':reveal(false,true);break
  case 'step':reveal();break
  case 'solve':reveal(true);break
  case 'clear-tag':tagFilter='';work();break

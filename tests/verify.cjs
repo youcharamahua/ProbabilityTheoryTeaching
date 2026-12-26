@@ -51,10 +51,11 @@ exercises.forEach((set,i)=>{
   let id=c+'-'+q.n
   assert(q.question && q.page>=spans[i][0]&&q.page<=spans[i][1],id)
   assert(q.n===1||q.page>=hw[q.n-2].page,id)
-  assert(q.refs.length&&q.refs.every(x=>ids.includes(x))&&q.tags.length&&q.title&&q.law&&q.idea&&q.steps.length>=2&&q.steps.every(Boolean)&&q.answer&&q.check,id)
+  assert(q.refs.length&&q.refs.every(x=>ids.includes(x))&&q.tags.length&&q.title&&q.law&&q.idea&&q.steps.length>=4&&q.steps.every(s=>s.trim())&&q.answer&&q.check,id)
   check(q,id)
  }
 })
+console.log('Derivation steps',Object.values(HW).flat().reduce((n,q)=>n+q.steps.length,0))
 const base=eqs
 const formulas=vm.runInNewContext(fs.readFileSync('assets/formulas.js','utf8')+'\nFORMULAS')
 for(const [id,name,eq,use] of formulas){

@@ -459,3 +459,10 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:780px){#top .tools{gap:4px}.combo-pick button{width:33px}}
 @media(max-width:620px){#top .tools{gap:2px}.combo-pick{padding:2px}.combo-pick button{width:32px}}
 @media(max-width:370px){#top .searchbar span{display:none}#top .searchbar{padding:0;max-width:38px;justify-content:center}}
+
+.solve .derivation{flex:1 0 100%;display:flex;align-items:center;gap:16px;font-size:13px;color:var(--sub);margin:4px 0}
+.derivation progress{appearance:none;flex:1;width:0;min-width:0;height:5px;border:0;overflow:hidden;border-radius:9px;background:var(--line);accent-color:var(--brand)}
+.derivation progress::-webkit-progress-bar{background:var(--line)}
+.derivation progress::-webkit-progress-value{background:var(--brand);border-radius:9px}
+.solve button[hidden]{display:none}
+@media(max-width:540px){.solve.row{gap:7px}.solve.row button{font-size:12px;padding:0 7px;gap:4px}.solve.row .plain{padding:0 3px;min-height:36px}.solve.row svg{display:none}}
